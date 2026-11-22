@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { T, WEDDING } from './content';
+import { toLegacy } from './legacy';
 
 /* ---------- small helpers ---------- */
 const Lines = ({ text }) =>
@@ -11,6 +12,29 @@ const Lines = ({ text }) =>
       {i < a.length - 1 && <br />}
     </span>
   ));
+
+/* Sinhala runs drawn with the legacy-encoded display fonts; real text kept for readers/search */
+const SI_RUN = /([඀-෿‍]+(?:[ ]+[඀-෿‍]+)*)/;
+const Leg = ({ text }) => {
+  const parts = text.split(SI_RUN);
+  if (parts.length === 1) return text;
+  return (
+    <>
+      <span className="sr">{text}</span>
+      <span aria-hidden="true">
+        {parts.map((p, i) =>
+          i % 2 ? (
+            <span key={i} className="lg">
+              {toLegacy(p).split(' ').flatMap((seg, k) => (k ? [<i key={'g' + k} className="gap" />, seg] : [seg]))}
+            </span>
+          ) : (
+            p
+          )
+        )}
+      </span>
+    </>
+  );
+};
 
 const Orn = ({ className = 'orn', style }) => <span className={className} style={style} aria-hidden="true" />;
 
@@ -81,6 +105,13 @@ export default function Invitation() {
   }, [lang]);
 
   useEffect(() => {
+    // always start at the top (iOS restores old scroll positions on reload)
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('locked', !opened);
     document.body.classList.toggle('locked', !opened);
     document.body.classList.toggle('opened', opened);
   }, [opened]);
@@ -122,6 +153,7 @@ export default function Invitation() {
   }, []);
 
   const open = () => {
+    window.scrollTo(0, 0);
     setOpened(true);
     setTimeout(() => setCoverGone(true), 1300);
   };
@@ -140,8 +172,8 @@ export default function Invitation() {
           <div className="cglow" />
           <div className="cinner">
             <Orn className="orn cflour" />
-            <h1>{t('cover_t')}</h1>
-            <p className="cnames">{t('names')}</p>
+            <h1><Leg text={t('cover_t')} /></h1>
+            <p className="cnames"><Leg text={t('names')} /></p>
             <button id="open" onClick={open}>{t('open')}</button>
             <LangToggle lang={lang} setLang={setLang} />
           </div>
@@ -161,18 +193,18 @@ export default function Invitation() {
         {/* HOME */}
         <section className="sec" id="home">
           <Mandala className="hmandala" />
-          <Rv as="h1" className="hero-t">{t('hero_t')}</Rv>
+          <Rv as="h1" className="hero-t"><Leg text={t('hero_t')} /></Rv>
           <Rv className="fam" delay=".15s">
-            <div><span><Lines text={t('bride_l')} /></span><b>{t('bride')}</b></div>
-            <div><span><Lines text={t('groom_l')} /></span><b>{t('groom')}</b></div>
+            <div><span><Lines text={t('bride_l')} /></span><b><Leg text={t('bride')} /></b></div>
+            <div><span><Lines text={t('groom_l')} /></span><b><Leg text={t('groom')} /></b></div>
           </Rv>
           <Rv className="couple" variant="rv-z" delay=".2s">
             <img src="/art/couple.webp" width="1200" height="1013" alt={t('names')} />
           </Rv>
           <Rv as="p" className="tag">{t('tag')}</Rv>
-          <Rv as="p" className="year">2026</Rv>
+          <Rv as="p" className="year">{WEDDING.year}</Rv>
           <Rv className="dateRow">
-            <div>{t('month')}</div><div className="big">31</div><div>{t('day')}</div>
+            <div>{t('month')}</div><div className="big">{WEDDING.day}</div><div>{t('day')}</div>
           </Rv>
           <Rv as="p" style={{ marginTop: '.4rem' }}>{t('time')}</Rv>
           <Rv as="p" className="venue-n">{t('venue')}</Rv>
@@ -265,10 +297,10 @@ export default function Invitation() {
       <footer id="end">
         <Mandala className="fm" />
         <p className="eyebrow">SAVE THE DATE</p>
-        <p className="d">31 . 12 . 26</p>
+        <p className="d">{WEDDING.short}</p>
         <p>{t('ft_m')}</p>
         <div className="halo"><Orn /></div>
-        <p className="fn">{t('names')}</p>
+        <p className="fn"><Leg text={t('names')} /></p>
         <a className="call" href={`tel:${WEDDING.phones.groom}`}><Icon id="i-phone" /><span>{t('groom')}</span></a>
         <a className="call" href={`tel:${WEDDING.phones.bride}`}><Icon id="i-phone" /><span>{t('bride')}</span></a>
         <p className="credit">Made with ♥ — Mandalaa Lotus</p>
