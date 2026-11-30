@@ -11,7 +11,7 @@ export const WEDDING = {
 export const T = {
   si: {
     cover_t: 'සාදර ආරාධනයි !',
-    names: 'මලිත් සහ නවෝදි',
+    names: 'නවෝදි සහ මලිත්',
     open: 'විවෘත කරන්න',
     hero_t: 'සාදර ඇරයුමයි !',
     bride_l: 'රාජගිරිය පදිංචි\nසිල්වා මහතාගේ සහ\nඑම මහත්මියගේ\nආදරණීය දියණිය',
@@ -47,7 +47,7 @@ export const T = {
   },
   en: {
     cover_t: 'You are warmly invited!',
-    names: 'Malith & Navodi',
+    names: 'Navodi & Malith',
     open: 'Open invitation',
     hero_t: 'Warmly Invited!',
     bride_l: 'Daughter of\nMr & Mrs Silva\nof Rajagiriya',
