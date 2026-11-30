@@ -11,14 +11,15 @@ body{background:var(--bg);color:var(--ink);font-family:'Abhaya Libre','Playfair 
   background-image:url(/art/texture.webp);background-size:450px 800px;}
 body::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:400;pointer-events:none;background:url(/art/grain.webp);mix-blend-mode:multiply;opacity:.22}
 html.locked,body.locked{overflow:hidden}
-.orn::before{content:"";display:block;padding-top:36%}
+.orn::before{content:"";display:block;padding-top:26.67%}
 .mnd::before{content:"";display:block;padding-top:100%}
 /* iOS/WebKit: full-screen blend overlay makes the whole page re-composite; use plain opacity there */
 @supports (-webkit-touch-callout:none){body::after{mix-blend-mode:normal;opacity:.1}}
 button{font:inherit;color:inherit;cursor:pointer}
 .eyebrow{font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 h2{font-weight:700;font-size:1.65rem;color:var(--gold-d);line-height:1.4;margin:.2rem 0 .3rem}
-.orn{display:block;width:170px;margin:0 auto;background:var(--og,linear-gradient(180deg,#D8B45F 0%,#B98A2F 55%,#8C6420 100%));-webkit-mask:url(/art/lotus-flourish.svg) center/contain no-repeat;mask:url(/art/lotus-flourish.svg) center/contain no-repeat}
+/* painted swan art keeps its own colours; the filter deepens the pale cream so it reads on ivory */
+.orn{display:block;width:min(260px,76vw);margin:.3rem auto .5rem;background:url(/art/lotus-swan-trim.png) center/contain no-repeat;filter:saturate(1.2) brightness(.95) contrast(1.1) drop-shadow(0 2px 3px rgba(140,100,32,.22))}
 .mnd{display:block;background:var(--mg,linear-gradient(180deg,#D8B45F 0%,#B98A2F 55%,#8C6420 100%));-webkit-mask:url(/art/mandala.svg) center/contain no-repeat;mask:url(/art/mandala.svg) center/contain no-repeat}
 .sec{padding:4.2rem 1.5rem 1.5rem;position:relative}
 
@@ -45,7 +46,7 @@ main{position:relative;z-index:1}
 @keyframes breathe{0%,100%{opacity:.78}50%{opacity:1}}
 @keyframes glow{0%,100%{opacity:.25}50%{opacity:.7}}
 .cglow{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(255,236,170,.45),transparent 60%);animation:glow 3.2s ease-in-out infinite}
-.cflour{width:min(300px,78vw)}
+.orn.cflour{width:min(380px,90vw);margin-bottom:0}
 #cover h1{font-size:2.1rem;color:var(--gold-d);margin:1.6rem 0 .6rem;font-weight:600}
 #cover .cnames{font-size:1.7rem;color:var(--gold);margin-bottom:1.8rem}
 #open{padding:.85rem 2.6rem;border:0;border-radius:999px;color:#FDF8EC;font-weight:600;font-size:1.05rem;background:var(--grad);box-shadow:rgba(120,86,30,.7) 0 12px 24px -12px;animation:fadeIn 2.4s ease-in-out forwards,breathe 2.4s 2.4s ease-in-out infinite}
@@ -149,8 +150,8 @@ footer>.fm{position:absolute}
 footer .eyebrow{color:#e9d49a}
 footer .d{font-family:'Playfair Display',serif;font-size:2.4rem;color:#fff6dc;letter-spacing:.12em;font-weight:600;margin:.3rem 0}
 footer .fn{font-size:1.7rem;font-weight:700;color:#fff6dc;margin:.4rem 0 1rem}
-footer .halo{width:200px;margin:1rem auto 0;padding:1rem 0;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.5),transparent 70%)}
-footer .halo .orn{--og:linear-gradient(135deg,#f7e6b0,#e3c677);width:150px}
+footer .halo{width:min(280px,100%);margin:1rem auto 0;padding:1rem 0;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.5),transparent 70%)}
+footer .halo .orn{width:min(240px,100%);filter:drop-shadow(0 3px 5px rgba(50,30,0,.4))}
 .call{display:inline-flex;align-items:center;gap:.5rem;margin:.3rem;padding:.6rem 1.4rem;border-radius:999px;border:1px solid rgba(246,231,191,.55);color:#fff6dc;text-decoration:none;background:rgba(255,255,255,.07)}
 .call svg{width:18px;height:18px}
 .credit{margin:2rem -1.5rem 0;padding:1rem 1rem 5.2rem;background:#5e4210;font-size:.78rem;letter-spacing:.12em;font-family:'Playfair Display',serif;color:#ead7a2}

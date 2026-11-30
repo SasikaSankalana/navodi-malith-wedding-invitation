@@ -249,7 +249,7 @@ export default function Invitation() {
           <Rv as="h2">{t('lo_t')}</Rv>
           <Rv><Orn /></Rv>
           <Rv className="vcard" variant="rv-z">
-            <div className="vimg"><Orn style={{ width: 200, opacity: 0.8 }} /></div>
+            <div className="vimg"><Orn style={{ width: 'min(290px, 86%)' }} /></div>
             <div className="in">
               <p className="eyebrow" style={{ fontSize: '.62rem' }}>VENUE</p>
               <b>{t('venue')}</b>
