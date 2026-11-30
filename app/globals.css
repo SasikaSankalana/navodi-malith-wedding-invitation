@@ -11,7 +11,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Abhaya Libre','Playfair 
   background-image:url(/art/texture.webp);background-size:450px 800px;}
 body::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:400;pointer-events:none;background:url(/art/grain.webp);mix-blend-mode:multiply;opacity:.22}
 html.locked,body.locked{overflow:hidden}
-.orn::before{content:"";display:block;padding-top:27.57%}
+.orn::before{content:"";display:block;padding-top:26.67%}
 .mnd::before{content:"";display:block;padding-top:100%}
 /* iOS/WebKit: full-screen blend overlay makes the whole page re-composite; use plain opacity there */
 @supports (-webkit-touch-callout:none){body::after{mix-blend-mode:normal;opacity:.1}}
