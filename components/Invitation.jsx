@@ -95,7 +95,6 @@ export default function Invitation() {
   const [guests, setGuests] = useState(1);
   const [attend, setAttend] = useState('yes');
   const [sent, setSent] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const [left, setLeft] = useState(null);
   const [dust, setDust] = useState([]);
   const t = (k) => T[lang][k];
@@ -249,15 +248,14 @@ export default function Invitation() {
           <Rv as="h2">{t('lo_t')}</Rv>
           <Rv><Orn /></Rv>
           <Rv className="vcard" variant="rv-z">
-            <div className="vimg"><Orn style={{ width: 'min(290px, 86%)' }} /></div>
+            <div className="map">
+              <iframe loading="lazy" title="Map" src={`https://maps.google.com/maps?q=${WEDDING.mapQuery}&output=embed`} />
+            </div>
             <div className="in">
               <p className="eyebrow" style={{ fontSize: '.62rem' }}>VENUE</p>
               <b>{t('venue')}</b>
               <small>{t('addr')}</small>
             </div>
-          </Rv>
-          <Rv className="map">
-            <iframe loading="lazy" title="Map" src={`https://maps.google.com/maps?q=${WEDDING.mapQuery}&output=embed`} />
           </Rv>
           <Rv as="a" className="btn" target="_blank" rel="noopener noreferrer" href={`https://maps.google.com/?q=${WEDDING.mapQuery}`}>
             <Icon id="i-pin" /><span>{t('dir')}</span>
@@ -303,7 +301,7 @@ export default function Invitation() {
         <p className="fn"><Leg text={t('names')} /></p>
         <a className="call" href={`tel:${WEDDING.phones.groom}`}><Icon id="i-phone" /><span>{t('groom')}</span></a>
         <a className="call" href={`tel:${WEDDING.phones.bride}`}><Icon id="i-phone" /><span>{t('bride')}</span></a>
-        <p className="credit">Made with ♥ — Mandalaa Lotus</p>
+        <p className="credit">Made with ♥</p>
       </footer>
 
       <nav id="nav" aria-label="Sections">
@@ -311,9 +309,6 @@ export default function Invitation() {
           <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} aria-label={id}><Icon id={ic} /></a>
         ))}
       </nav>
-      <button id="music" className={playing ? 'play' : ''} onClick={() => setPlaying(!playing)} aria-label="Music">
-        <Icon id="i-note" />
-      </button>
     </>
   );
 }
@@ -344,7 +339,6 @@ function SvgDefs() {
         <symbol id="i-img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5" /><circle cx="9" cy="9.5" r="1.6" /><path d="m4 18 5-5 4 4 3-3 4 4" /></g></symbol>
         <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></g></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6.5L20.5 7" /></g></symbol>
-        <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></g></symbol>
         <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="m21 3-9.5 18-2.5-7.5L1.5 11z" /></symbol>
         <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></symbol>
         <symbol id="i-gate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M3 6h18M5 9h14M6 6v14M18 6v14M10 20v-8h4v8" /></g></symbol>
