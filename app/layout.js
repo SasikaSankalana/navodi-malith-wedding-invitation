@@ -16,6 +16,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="si">
       <head>
+        <link rel="preload" href="/fonts/nimsara.ttf" as="font" type="font/ttf" crossOrigin="" />
+        <link rel="preload" href="/fonts/sara-seth.ttf" as="font" type="font/ttf" crossOrigin="" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
