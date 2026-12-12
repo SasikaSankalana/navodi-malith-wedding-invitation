@@ -373,7 +373,7 @@ export default function Invitation() {
         <p className="credit">Made with ♥</p>
         {hasMusic && (
           <p className="credit music-credit">
-            Music: “Canon in D Major” by Kevin MacLeod (incompetech.com),{' '}
+            Music: “There is Romance” by Kevin MacLeod (incompetech.com),{' '}
             <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
           </p>
         )}
