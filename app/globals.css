@@ -205,3 +205,11 @@ html[lang="en"] #cover .cnames,html[lang="en"] .fam b,html[lang="en"] footer .fn
 html[lang="en"] #cover .cnames{font-size:2.2rem}
 html[lang="en"] .fam b{font-size:2.2rem;line-height:1.4}
 html[lang="en"] footer .fn{font-size:2.3rem}
+
+/* Narrow screens: break both parents' lines before the surname so they stay balanced */
+.sbr{display:none}
+@media(max-width:420px){.sbr{display:inline}}
+
+.hall{display:block;font-weight:500;font-size:.95rem;color:var(--gold-d);letter-spacing:.04em}
+.venue-n .hall{margin-bottom:.6rem}
+.venue-n{margin-bottom:.6rem}
