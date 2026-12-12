@@ -8,7 +8,7 @@ import { toLegacy } from './legacy';
 const Lines = ({ text }) =>
   text.split('\n').map((l, i, a) => (
     <span key={i}>
-      {l}
+      {l.split('|').map((part, j) => (j ? [<br key={j} className="sbr" />, part] : part))}
       {i < a.length - 1 && <br />}
     </span>
   ));
@@ -95,9 +95,36 @@ export default function Invitation() {
   const [guests, setGuests] = useState(1);
   const [attend, setAttend] = useState('yes');
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [rsvpError, setRsvpError] = useState(false);
   const [left, setLeft] = useState(null);
   const [dust, setDust] = useState([]);
   const t = (k) => T[lang][k];
+
+  async function submitRsvp(e) {
+    e.preventDefault();
+    if (sending) return;
+    const f = new FormData(e.currentTarget);
+    if (f.get('website')) { setSent(true); return; } // honeypot: bots fill this
+    const url = process.env.NEXT_PUBLIC_RSVP_URL;
+    if (!url) { setRsvpError(true); return; }
+    setSending(true);
+    setRsvpError(false);
+    try {
+      // text/plain + no-cors avoids a CORS preflight, which Apps Script can't answer
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ name: String(f.get('name')).trim(), attend, guests: attend === 'yes' ? guests : 0, lang }),
+      });
+      setSent(true);
+    } catch {
+      setRsvpError(true);
+    } finally {
+      setSending(false);
+    }
+  }
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -206,7 +233,7 @@ export default function Invitation() {
             <div>{t('month')}</div><div className="big">{WEDDING.day}</div><div>{t('day')}</div>
           </Rv>
           <Rv as="p" style={{ marginTop: '.4rem' }}>{t('time')}</Rv>
-          <Rv as="p" className="venue-n">{t('venue')}</Rv>
+          <Rv as="p" className="venue-n">{t('hall')}</Rv>
           <Rv as="p"><Lines text={t('msg')} /></Rv>
           <Rv as="p" style={{ color: 'var(--muted)', fontSize: '.95rem' }}>{t('poruwa')}</Rv>
         </section>
@@ -229,7 +256,7 @@ export default function Invitation() {
 
         {/* EVENTS */}
         <section className="sec" id="events">
-          <Rv as="p" className="eyebrow">EVENT DETAILS</Rv>
+          {lang === 'si' && <Rv as="p" className="eyebrow">EVENT DETAILS</Rv>}
           <Rv as="h2">{t('ev_t')}</Rv>
           <Rv><Orn /></Rv>
           <Rv className="arch" variant="rv-z">
@@ -244,7 +271,7 @@ export default function Invitation() {
 
         {/* VENUE */}
         <section className="sec" id="venue">
-          <Rv as="p" className="eyebrow">LOCATION</Rv>
+          {lang === 'si' && <Rv as="p" className="eyebrow">LOCATION</Rv>}
           <Rv as="h2">{t('lo_t')}</Rv>
           <Rv><Orn /></Rv>
           <Rv className="vcard" variant="rv-z">
@@ -252,8 +279,8 @@ export default function Invitation() {
               <iframe loading="lazy" title="Map" src={`https://maps.google.com/maps?q=${WEDDING.mapQuery}&output=embed`} />
             </div>
             <div className="in">
-              <p className="eyebrow" style={{ fontSize: '.62rem' }}>VENUE</p>
               <b>{t('venue')}</b>
+              <span className="hall">{t('hall')}</span>
               <small>{t('addr')}</small>
             </div>
           </Rv>
@@ -270,9 +297,10 @@ export default function Invitation() {
           <Rv as="p">{t('rs_m')}</Rv>
           <Rv as="p" style={{ color: 'var(--gold-d)', fontWeight: 700, fontSize: '.95rem' }}>{t('rs_by')}</Rv>
           {!sent ? (
-            <Rv as="form" className="form" variant="rv-z" onSubmit={(e) => { e.preventDefault(); setSent(true); /* TODO: POST {name, attend, guests} to your API */ }}>
+            <Rv as="form" className="form" variant="rv-z" onSubmit={submitRsvp}>
               <label htmlFor="nm">{t('f_name')}</label>
-              <input id="nm" type="text" required placeholder={t('f_nm')} />
+              <input id="nm" name="name" type="text" required maxLength={80} placeholder={t('f_nm')} />
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} />
               <label>{t('f_att')}</label>
               <div className="two">
                 <button type="button" className={`opt ${attend === 'yes' ? 'on' : ''}`} onClick={() => setAttend('yes')}>{t('yes')}</button>
@@ -284,7 +312,8 @@ export default function Invitation() {
                 <output>{guests}</output>
                 <button type="button" onClick={() => setGuests(Math.min(10, guests + 1))}>+</button>
               </div>
-              <button className="btn" type="submit"><Icon id="i-send" /><span>{t('send')}</span></button>
+              {rsvpError && <p role="alert" style={{ color: '#a33', textAlign: 'center', marginTop: '1rem', fontSize: '.9rem' }}>{t('rs_err')}</p>}
+              <button className="btn" type="submit" disabled={sending}><Icon id="i-send" /><span>{sending ? t('sending') : t('send')}</span></button>
             </Rv>
           ) : (
             <div id="thanks" style={{ display: 'block' }}>{t('thanks')}</div>
