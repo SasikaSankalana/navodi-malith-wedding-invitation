@@ -17,9 +17,23 @@ const Lines = ({ text }) =>
 
 /* Sinhala runs drawn with the legacy-encoded display fonts; real text kept for readers/search */
 const SI_RUN = /([඀-෿‍]+(?:[ ]+[඀-෿‍]+)*)/;
+/* The legacy-encoded text only looks right once both fonts have loaded. Until then (slow network,
+   blocked font, old browser) show the real Unicode Sinhala so phones never display Latin gibberish. */
+let legacyFontsP;
+const legacyFontsReady = () =>
+  (legacyFontsP ||= Promise.all([document.fonts.load('1em Nimsara'), document.fonts.load("1em 'Sara Seth'")])
+    .then((r) => r.every((f) => f.length > 0))
+    .catch(() => false));
+
 const Leg = ({ text }) => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let on = true;
+    legacyFontsReady().then((ok) => on && setReady(ok));
+    return () => { on = false; };
+  }, []);
   const parts = text.split(SI_RUN);
-  if (parts.length === 1) return text;
+  if (parts.length === 1 || !ready) return text;
   return (
     <>
       <span className="sr">{text}</span>
