@@ -8,7 +8,9 @@ import { toLegacy } from './legacy';
 const Lines = ({ text }) =>
   text.split('\n').map((l, i, a) => (
     <span key={i}>
-      {l.split('|').map((part, j) => (j ? [<br key={j} className="sbr" />, part] : part))}
+      {l.split(/([|~])/).map((part, j) =>
+        part === '|' ? <br key={j} className="sbr" /> : part === '~' ? <br key={j} className="sbr2" /> : part
+      )}
       {i < a.length - 1 && <br />}
     </span>
   ));
