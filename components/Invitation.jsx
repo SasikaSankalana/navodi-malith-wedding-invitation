@@ -233,7 +233,10 @@ export default function Invitation() {
             <div>{t('month')}</div><div className="big">{WEDDING.day}</div><div>{t('day')}</div>
           </Rv>
           <Rv as="p" style={{ marginTop: '.4rem' }}>{t('time')}</Rv>
-          <Rv as="p" className="venue-n">{t('hall')}</Rv>
+          <Rv as="p" className="venue-n">
+            {lang === 'si' && <>{t('venue')}<br /></>}
+            <span className="hall">{t('hall')}</span>
+          </Rv>
           <Rv as="p"><Lines text={t('msg')} /></Rv>
           <Rv as="p" style={{ color: 'var(--muted)', fontSize: '.95rem' }}>{t('poruwa')}</Rv>
         </section>
