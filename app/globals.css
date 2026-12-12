@@ -213,3 +213,6 @@ html[lang="en"] footer .fn{font-size:2.3rem}
 .hall{display:block;font-weight:500;font-size:.95rem;color:var(--gold-d);letter-spacing:.04em}
 .venue-n .hall{margin-bottom:.6rem}
 .venue-n{margin-bottom:.6rem}
+/* Very narrow screens: also put the surname on its own line, so first names align */
+.sbr2{display:none}
+@media(max-width:420px){.sbr2{display:inline}}
