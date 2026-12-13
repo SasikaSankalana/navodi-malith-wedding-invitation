@@ -220,4 +220,3 @@ html[lang="en"] footer .fn{font-size:2.3rem}
 /* Background music toggle */
 #music{position:fixed;top:14px;left:max(14px,calc(50vw - 266px));z-index:120;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--gold-d);display:grid;place-items:center;box-shadow:0 6px 18px rgba(140,100,32,.12);opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer}
 body.opened #music{opacity:1;pointer-events:auto}
-.music-credit{font-size:.7rem;opacity:.7;margin-top:.3rem}.music-credit a{color:inherit;text-decoration:underline}
