@@ -369,7 +369,7 @@ export default function Invitation() {
               <div className="step">
                 <button type="button" onClick={() => setGuests(Math.max(1, guests - 1))}>-</button>
                 <output>{guests}</output>
-                <button type="button" onClick={() => setGuests(Math.min(10, guests + 1))}>+</button>
+                <button type="button" onClick={() => setGuests(Math.min(3, guests + 1))}>+</button>
               </div>
               {rsvpError && <p role="alert" style={{ color: '#a33', textAlign: 'center', marginTop: '1rem', fontSize: '.9rem' }}>{t('rs_err')}</p>}
               <button className="btn" type="submit" disabled={sending}><Icon id="i-send" /><span>{sending ? t('sending') : t('send')}</span></button>
