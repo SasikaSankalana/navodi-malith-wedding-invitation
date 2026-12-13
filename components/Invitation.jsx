@@ -350,7 +350,7 @@ export default function Invitation() {
               <div className="step">
                 <button type="button" onClick={() => setGuests(Math.max(1, guests - 1))}>-</button>
                 <output>{guests}</output>
-                <button type="button" onClick={() => setGuests(Math.min(10, guests + 1))}>+</button>
+                <button type="button" onClick={() => setGuests(Math.min(3, guests + 1))}>+</button>
               </div>
               {rsvpError && <p role="alert" style={{ color: '#a33', textAlign: 'center', marginTop: '1rem', fontSize: '.9rem' }}>{t('rs_err')}</p>}
               <button className="btn" type="submit" disabled={sending}><Icon id="i-send" /><span>{sending ? t('sending') : t('send')}</span></button>
@@ -373,7 +373,7 @@ export default function Invitation() {
         <p className="credit">Made with ♥</p>
         {hasMusic && (
           <p className="credit music-credit">
-            Music: “Canon in D Major” by Kevin MacLeod (incompetech.com),{' '}
+            Music: “There is Romance” by Kevin MacLeod (incompetech.com),{' '}
             <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
           </p>
         )}
