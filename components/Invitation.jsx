@@ -195,20 +195,39 @@ export default function Invitation() {
   }, []);
 
   const audioRef = useRef(null);
-  const [muted, setMuted] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [hasMusic, setHasMusic] = useState(true);
+  const userPaused = useRef(false);
 
   const toggleMusic = () => {
     const a = audioRef.current;
     if (!a) return;
-    if (a.paused) { a.play().catch(() => {}); setMuted(false); }
-    else { a.pause(); setMuted(true); }
+    if (a.paused) { userPaused.current = false; a.play().catch(() => {}); }
+    else { userPaused.current = true; a.pause(); }
   };
 
-  const open = () => {
-    // Browsers only allow audio after a user gesture, so start it on the Open tap
+  /* Try to start the music as soon as the page loads. Browsers usually block sound until the guest
+     touches the page, so if that happens we start it on the first tap, click or key press instead. */
+  useEffect(() => {
     const a = audioRef.current;
-    if (a) { a.volume = 0.5; a.play().catch(() => {}); }
+    if (!a) return;
+    a.volume = 0.5;
+    const start = () => {
+      if (userPaused.current || !a.paused) return;
+      a.play().catch(() => {});
+    };
+    const events = ['pointerdown', 'touchend', 'click', 'keydown'];
+    const onGesture = () => {
+      start();
+      events.forEach((ev) => window.removeEventListener(ev, onGesture, true));
+    };
+    a.play().catch(() => events.forEach((ev) => window.addEventListener(ev, onGesture, true)));
+    return () => events.forEach((ev) => window.removeEventListener(ev, onGesture, true));
+  }, []);
+
+  const open = () => {
+    const a = audioRef.current;
+    if (a && a.paused && !userPaused.current) a.play().catch(() => {});
     window.scrollTo(0, 0);
     setOpened(true);
     setTimeout(() => setCoverGone(true), 1300);
@@ -238,12 +257,12 @@ export default function Invitation() {
 
       <LangToggle lang={lang} setLang={setLang} id="toplang" />
 
-      <audio ref={audioRef} src="/music/wedding.mp3" loop preload="auto" onError={() => setHasMusic(false)} />
+      <audio ref={audioRef} src="/music/wedding.mp3" loop preload="auto" autoPlay onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setHasMusic(false)} />
       {hasMusic && (
-        <button id="music" type="button" onClick={toggleMusic} aria-label={muted ? 'Play music' : 'Pause music'}>
+        <button id="music" type="button" onClick={toggleMusic} aria-label={playing ? 'Pause music' : 'Play music'}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M11 5 6 9H2v6h4l5 4V5z" />
-            {muted ? <path d="m22 9-6 6m0-6 6 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />}
+            {playing ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="m22 9-6 6m0-6 6 6" />}
           </svg>
         </button>
       )}
@@ -371,12 +390,6 @@ export default function Invitation() {
         <a className="call" href={`tel:${WEDDING.phones.groom}`}><Icon id="i-phone" /><span>{t('groom')}</span></a>
         <a className="call" href={`tel:${WEDDING.phones.bride}`}><Icon id="i-phone" /><span>{t('bride')}</span></a>
         <p className="credit">Made with ♥</p>
-        {hasMusic && (
-          <p className="credit music-credit">
-            Music: “Canon in D Major” by Kevin MacLeod (incompetech.com),{' '}
-            <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
-          </p>
-        )}
       </footer>
 
       <nav id="nav" aria-label="Sections">
